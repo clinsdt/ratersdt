@@ -1,0 +1,97 @@
+ratersdt v0.1.0 - Sample Execution Output (300 ICU VT Alarm Events)
+===================================================================
+
+Prepared ratersdt dataset
+  Events: 300 | Initial ratings: 600 | Raters: 6 | Clusters: 259
+  Multi-event clusters: 33 (12.7%; max 3 events/cluster)
+  Events with >=1 abstention: 133 (44.33%) | Anomalous events flagged: 0
+  Event covariates: snr_z, missing_abp 
+
+Per-rater summary:
+ rater n_ratings n_decided n_abstain abstain_rate abstain_given_pos
+     1       158       140        18       0.1139                NA
+     2       286       250        36       0.1259                NA
+     3        61        48        13       0.2131                NA
+     4        73        17        56       0.7671                NA
+     5        19        10         9       0.4737                NA
+     6         3         1         2       0.6667                NA
+ abstain_given_neg sensitivity_ref specificity_ref
+                NA              NA              NA
+                NA              NA              NA
+                NA              NA              NA
+                NA              NA              NA
+                NA              NA              NA
+                NA              NA              NA
+
+Abstention categories:
+
+        Reject Save for Later      Uncertain 
+            17              2            115 
+Prepared ratersdt dataset
+  Events: 300 | Initial ratings: 600 | Raters: 6 | Clusters: 259
+  Multi-event clusters: 33 (12.7%; max 3 events/cluster)
+  Events with >=1 abstention: 133 (44.33%) | Anomalous events flagged: 0
+  Event covariates: snr_z, missing_abp 
+
+--- Two-Stage Non-Ignorable IRTree-SDT Fit (Latent Mode, Cluster SE) ---
+Two-stage IRTree-SDT fit (latent mode, probit link, cluster SE)
+  Events: 300 | Clusters: 259 | Raters: 6 | Params: 29
+  Prevalence: 0.3066 (SE = 0.0385, 95% CI [0.2311, 0.3821])
+  LogLik: -451.15 | AIC: 960.30 | BIC: 1067.71 | Converged: TRUE
+  MNAR abstention LRT: chi2(6) = 14.55, p = 0.02409 (Wald chi2 = 20.63, p = 0.002141)
+
+Rater SDT and abstention parameters:
+ rater d_prime  d_se threshold threshold_se criterion criterion_se sensitivity
+     1   4.983 0.468     2.849        0.376     0.358        0.478       0.984
+     2   3.815 0.600     1.838        0.357    -0.070        0.422       0.976
+     3   4.809 0.757     1.068        1.000    -1.336        0.720       1.000
+     4   0.628 0.642     0.525        0.687     0.212        0.548       0.541
+     5   2.513 1.075     0.465        0.515    -0.791        0.609       0.980
+     6  -0.024 0.019     1.124        0.642     1.136        0.644       0.125
+ specificity alpha0 alpha0_se alpha1 alpha1_se p_abstain_z0 p_abstain_z1
+       0.998 -2.118     0.384 -0.271     0.629        0.107        0.084
+       0.967 -2.539     0.377  1.062     0.447        0.073        0.186
+       0.857 -1.100     0.416 -1.606     0.968        0.250        0.063
+       0.700  1.455     0.420 -1.545     0.798        0.811        0.478
+       0.679 -0.036     0.518 -2.361     0.976        0.491        0.083
+       0.870  0.372     1.168  1.121     0.879        0.592        0.817
+
+Covariate effects:
+                stage   covariate estimate     se se_model se_cluster       z
+ Abstention (Stage 1)       snr_z  -0.2390 0.1173   0.1198     0.1173 -2.0385
+ Abstention (Stage 1) missing_abp   0.2522 0.2462   0.2572     0.2462  1.0245
+   Decision (Stage 2)       snr_z   0.4061 0.3648   0.2413     0.3648  1.1134
+   Decision (Stage 2) missing_abp  -1.3015 0.5042   0.5290     0.5042 -2.5815
+ p_value
+  0.0415
+  0.3056
+  0.2655
+  0.0098
+Two-stage IRTree-SDT fit (latent mode, probit link, cluster SE)
+  Events: 300 | Clusters: 259 | Raters: 6 | Params: 29
+  Prevalence: 0.3066 (SE = 0.0385, 95% CI [0.2311, 0.3821])
+  LogLik: -451.15 | AIC: 960.30 | BIC: 1067.71 | Converged: TRUE
+  MNAR abstention LRT: chi2(6) = 14.55, p = 0.02409 (Wald chi2 = 20.63, p = 0.002141)
+
+--- Comparator Summary (Complete-Case vs 3-Class vs Dawid-Skene vs IRTree-SDT) ---
+Model and Agreement Comparison Under Rater Abstention
+
+1. Classical Agreement Indices:
+               method n_events discarded_events discarded_true_pos
+ Complete-case binary      167              133                 NA
+  Three-class nominal      300                0                  0
+ observed_agreement  kappa kappa_se
+             0.9162 0.8084   0.0346
+             0.5133 0.1823   0.0319
+   Complete-case kappa shift vs 3-class nominal: +0.6261
+
+2. Latent/SDT Model Fit Comparison:
+                               model n_events npar  loglik    aic     bic
+            Complete-case binary SDT      167   13 -149.22 324.44  364.97
+    Ignorable Dawid-Skene (MAR/MCAR)      300   19 -468.13 974.25 1044.62
+ Non-ignorable IRTree-SDT (ratersdt)      300   29 -451.15 960.30 1067.71
+ prevalence mean_d_prime
+     0.3227       2.3910
+     0.2720       2.3656
+     0.3066       2.7872
+   LRT (Non-ignorable vs Ignorable): chi2(10) = 33.95, p = 0.0001883

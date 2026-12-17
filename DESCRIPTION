@@ -1,0 +1,22 @@
+Package: ratersdt
+Type: Package
+Title: Two-Stage IRTree and Signal Detection Modeling With Non-Ignorable Abstention
+Version: 0.1.0
+Authors@R: person("Anonymous", "Author", email = "anonymous@example.org", role = c("aut", "cre"))
+Description: Estimates two-stage item-response tree and signal detection theory
+    (IRTree-SDT) models for clustered binary perceptual, educational, and
+    diagnostic ratings in the presence of non-ignorable rater abstention and
+    stimulus-quality covariates. Provides latent-class, semi-supervised, and
+    supervised maximum likelihood estimation with cluster-robust sandwich and
+    block-bootstrap variance estimators, human-versus-automated scorer signal
+    detection comparisons with selective deferral, indeterminate-rating
+    escalation triage frontiers, pure-R physical waveform stimulus
+    signal-quality extraction, leave-one-rater-out and GLM parity diagnostics,
+    and Monte Carlo simulation utilities.
+License: BSD_3_clause + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats, graphics, utils
+LazyData: false
+URL: https://github.com/clinsdt/ratersdt
+BugReports: https://github.com/clinsdt/ratersdt/issues

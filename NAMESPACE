@@ -1,0 +1,32 @@
+export(rsdt_prepare)
+export(rsdt_wf_sqi)
+export(abstain_fit)
+export(abstain_compare)
+export(rsdt_ai_human)
+export(triage_frontier)
+export(rsdt_diagnostics)
+export(simulate_abstain)
+
+S3method(print, rsdt_data)
+S3method(summary, rsdt_data)
+S3method(print, rsdt_sqi)
+S3method(print, rsdt_fit)
+S3method(summary, rsdt_fit)
+S3method(coef, rsdt_fit)
+S3method(logLik, rsdt_fit)
+S3method(vcov, rsdt_fit)
+S3method(plot, rsdt_fit)
+S3method(print, rsdt_compare)
+S3method(summary, rsdt_compare)
+S3method(print, rsdt_ai_human)
+S3method(summary, rsdt_ai_human)
+S3method(print, rsdt_triage)
+S3method(plot, rsdt_triage)
+S3method(print, rsdt_diagnostics)
+
+importFrom(stats, aggregate, binomial, coef, cov, dnorm, fft, glm, logLik,
+           median, na.pass, optim, pchisq, plogis, pnorm, qlogis, qnorm,
+           quantile, rbinom, rnorm, sd, setNames, vcov)
+importFrom(graphics, abline, barplot, grid, legend, lines, plot, points,
+           segments, text)
+importFrom(utils, combn)
